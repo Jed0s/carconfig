@@ -436,6 +436,10 @@
             "auto-high-beams",
             "rain-sensing-wipers"
           ],
+          "requires": [
+            "sxt-plus"
+          ],
+          "rulesConfidence": "uncertain",
           "confidence": "uncertain",
           "notes": "Believed to require the SXT Plus."
         },
@@ -572,6 +576,10 @@
             "auto-high-beams",
             "rain-sensing-wipers"
           ],
+          "requires": [
+            "sxt-plus"
+          ],
+          "rulesConfidence": "uncertain",
           "confidence": "uncertain",
           "notes": "Believed to require the SXT Plus."
         },
@@ -1066,6 +1074,10 @@
             "performance-pages",
             "garage-door-opener"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "verified",
           "confidence": "verified",
           "notes": "Replaced the SXT Plus trim.",
           "sources": [
@@ -1096,6 +1108,10 @@
             "siriusxm",
             "wifi-hotspot"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "verified",
           "confidence": "verified",
           "notes": "The GT's own version of the Plus Package, focused on leather/Alcantara seats and comfort, since the GT already has the big screen and Performance Pages.",
           "sources": [
@@ -1177,6 +1193,11 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus",
+            "gt-plus"
+          ],
+          "rulesConfidence": "verified",
           "confidence": "verified",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -1270,6 +1291,9 @@
             "gt"
           ],
           "priceUsd": 1095,
+          "priceWith": {
+            "plus": 795
+          },
           "features": [
             "navigation",
             "uconnect-84"
@@ -1490,6 +1514,10 @@
             "wheels-20",
             "performance-brakes"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim.",
           "sources": [
@@ -1515,6 +1543,10 @@
             "siriusxm",
             "wifi-hotspot"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "The GT's own version of the Plus Package, focused on leather/Alcantara seats and comfort, since the GT already has the big screen and Performance Pages.",
           "sources": [
@@ -1587,6 +1619,11 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus",
+            "gt-plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -1667,6 +1704,9 @@
             "gt"
           ],
           "priceUsd": 1095,
+          "priceWith": {
+            "plus": 795
+          },
           "features": [
             "navigation",
             "uconnect-84"
@@ -1790,6 +1830,10 @@
             "wheels-20x9",
             "flat-bottom-steering-wheel"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only. Price not found.",
           "sources": [
@@ -1900,6 +1944,10 @@
             "wheels-20",
             "performance-brakes"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim.",
           "sources": [
@@ -1924,6 +1972,10 @@
             "siriusxm",
             "wifi-hotspot"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "The GT's own version of the Plus Package, focused on leather/Alcantara seats and comfort, since the GT already has the big screen and Performance Pages.",
           "sources": [
@@ -1984,6 +2036,11 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus",
+            "gt-plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -2161,6 +2218,10 @@
             "wheels-20x9",
             "flat-bottom-steering-wheel"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only. Sharpens the GT's already-sporty suspension with Bilstein shocks, adds big Brembo brakes, a limited-slip differential and wider wheels.",
           "sources": [
@@ -2275,6 +2336,10 @@
             "wheels-20",
             "performance-brakes"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim.",
           "sources": [
@@ -2300,6 +2365,10 @@
             "siriusxm",
             "wifi-hotspot"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "The GT's own version of the Plus Package, focused on leather/Alcantara seats and comfort, since the GT already has the big screen and Performance Pages.",
           "sources": [
@@ -2363,6 +2432,11 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus",
+            "gt-plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -2550,6 +2624,10 @@
             "wheels-20x9",
             "flat-bottom-steering-wheel"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only. Sharpens the GT's already-sporty suspension with Bilstein shocks, adds big Brembo brakes, a limited-slip differential and wider wheels.",
           "sources": [
@@ -2675,6 +2753,10 @@
             "performance-brakes",
             "seat-memory"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim. By 2023 the 6-speaker Alpine audio is standard on the SXT, so the Plus Package no longer adds it.",
           "sources": [
@@ -2703,6 +2785,10 @@
             "siriusxm",
             "wifi-hotspot"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "The GT's own version of the Plus Package, focused on leather/Alcantara seats and comfort, since the GT already has the big screen and Performance Pages.",
           "sources": [
@@ -2778,6 +2864,11 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus",
+            "gt-plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -3005,6 +3096,10 @@
             "wheels-20x9",
             "flat-bottom-steering-wheel"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only. Sharpens the GT's already-sporty suspension with Bilstein shocks, adds big Brembo brakes, a limited-slip differential and wider wheels.",
           "sources": [

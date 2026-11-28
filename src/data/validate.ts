@@ -32,8 +32,14 @@ export function validateDataset(data: Dataset): string[] {
       for (const t of p.availableOn) {
         if (!trimIds.has(t)) problems.push(`${where}: unknown trim "${t}"`);
       }
-      for (const r of [...(p.requires ?? []), ...(p.includes ?? [])]) {
+      for (const r of [...(p.requires ?? []), ...(p.includes ?? []), ...(p.excludes ?? []), ...Object.keys(p.priceWith ?? {})]) {
         if (!packageIds.has(r)) problems.push(`${where}: unknown package "${r}"`);
+      }
+      for (const r of [...(p.requires ?? []), ...(p.includes ?? []), ...(p.excludes ?? [])]) {
+        if (r === p.id) problems.push(`${where}: refers to itself`);
+      }
+      for (const r of p.requires ?? []) {
+        if (p.excludes?.includes(r)) problems.push(`${where}: both requires and excludes "${r}"`);
       }
       if (p.priceUsd && typeof p.priceUsd === "object") {
         for (const t of Object.keys(p.priceUsd)) {

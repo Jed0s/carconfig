@@ -73,13 +73,19 @@ feat("ambient-lighting", "Ambient interior lighting", "appearance", "Soft LED li
 feat("surround-camera", "360-degree surround-view camera", "safety", "Stitches several cameras into a bird's-eye view of the car for parking. Note: never offered on the Challenger, which only has a rear camera. Listed here because it appears on many other cars.")
 
 # ---------- package builders ----------
-def pkg(pid, name, on, features, price=None, conf="likely", notes=None, sources=None, requires=None, includes=None):
+def pkg(pid, name, on, features, price=None, conf="likely", notes=None, sources=None, requires=None, includes=None,
+        excludes=None, rules_conf=None, price_with=None):
     p = {"id": pid, "name": name, "availableOn": on}
     if price is not None:
         p["priceUsd"] = price
+    if price_with: p["priceWith"] = price_with
     p["features"] = features
     if requires: p["requires"] = requires
     if includes: p["includes"] = includes
+    if excludes: p["excludes"] = excludes
+    # rulesConfidence is set only when we have evidence about how this package
+    # combines with others. Without it the app says compatibility is unknown.
+    if rules_conf: p["rulesConfidence"] = rules_conf
     p["confidence"] = conf
     if notes: p["notes"] = notes
     if sources: p["sources"] = sources
@@ -137,7 +143,8 @@ for y in (2015, 2016):
             pkg("super-track-pak", "Super Track Pak", ["sxt"], ["super-track-pak", "performance-suspension", "performance-steering", "axle-307", "wheels-20", "performance-pages"], conf="uncertain", notes="Sport-oriented option for V6 cars in the early facelift years."),
             pkg("blacktop", "Blacktop Package", ["sxt"], BLACKTOP + ["wheels-20-black"], conf="uncertain"),
             pkg("driver-convenience-group", "Driver Convenience Group", ["sxt"], DCG + DCG_SXT_EXTRA, conf="uncertain"),
-            pkg("technology-group", "Technology Group", ["sxt"], TECH, conf="uncertain", notes="Believed to require the SXT Plus."),
+            pkg("technology-group", "Technology Group", ["sxt"], TECH, conf="uncertain", notes="Believed to require the SXT Plus.",
+                requires=["sxt-plus"], rules_conf="uncertain"),
             pkg("navigation", "Navigation", ["sxt"], ["navigation", "uconnect-84"], conf="uncertain"),
             pkg("sunroof", "Power sunroof", ["sxt"], ["sunroof"], conf="uncertain"),
         ],
@@ -171,20 +178,24 @@ def packages_2019_like(prices, conf, src, harman_on_sxt=False):
     p = prices
     return [
         pkg("plus", "Plus Package", ["sxt"], p.get("plus_sxt_features", PLUS_SXT_2019), price=p.get("plus", {}).get("sxt"), conf=conf, sources=src,
+            includes=["cold-weather-group"], rules_conf=conf,
             notes="Replaced the SXT Plus trim."),
         pkg("gt-plus", "Plus Package (GT)", ["gt"], PLUS_GT, price=p.get("plus", {}).get("gt"), conf=conf, sources=src,
+            includes=["cold-weather-group"], rules_conf=conf,
             notes="The GT's own version of the Plus Package, focused on leather/Alcantara seats and comfort, since the GT already has the big screen and Performance Pages."),
         pkg("technology-group", "Technology Group", ["sxt", "gt"], TECH, price=p.get("tech"), conf=conf, sources=src),
         pkg("driver-convenience-group", "Driver Convenience Group", ["sxt", "gt"], DCG, price=p.get("dcg"), conf=conf, sources=src,
             notes="On the SXT it also adds fog lamps, rear park sensors, remote start and a garage door opener (already standard on the GT)."),
         pkg("cold-weather-group", "Cold Weather Group", ["sxt", "gt"], COLD, price=p.get("cold"), conf=conf, sources=src,
-            notes="Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator."),
+            notes="Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
+            excludes=["plus", "gt-plus"], rules_conf=conf),
         pkg("blacktop", "Blacktop Package", ["sxt", "gt"], BLACKTOP + ["wheels-20-black"], price=p.get("blacktop"), conf=conf, sources=src,
             notes="Fog lamps are only new on the SXT; the GT already has them. Black wheels are 19-inch on the AWD GT. Optional black stripe at no charge."),
         pkg("alpine-audio", "Alpine Audio Group with Subwoofer", ["sxt", "gt"], ["alpine-9-sub"], price=p.get("alpine"), conf=conf, sources=src),
         pkg("harman-kardon", "Harman Kardon Audio Group", ["gt"] + (["sxt"] if harman_on_sxt else []), ["harman-kardon"], price=p.get("hk"), conf=conf, sources=src),
         pkg("navigation", "Uconnect 4C NAV with 8.4-inch display", ["sxt", "gt"], ["navigation", "uconnect-84"], price=p.get("nav"), conf=conf, sources=src,
-            notes=("$795 instead of $1,095 when ordered with the Plus Package (2019-2020). " if p.get("nav") else "") + "The bigger 8.4-inch screen is only new on the SXT; the GT already has it, so on a GT this adds just the maps."),
+            notes=("$795 instead of $1,095 when ordered with the Plus Package (2019-2020). " if p.get("nav") else "") + "The bigger 8.4-inch screen is only new on the SXT; the GT already has it, so on a GT this adds just the maps.",
+            price_with={"plus": 795} if p.get("nav") else None),
         pkg("sunroof", "Power sunroof", ["sxt", "gt"], ["sunroof"], price=p.get("sunroof"), conf=conf, sources=src),
         pkg("siriusxm", "SiriusXM satellite radio", ["sxt", "gt"], ["siriusxm"], price=p.get("sxm"), conf=conf, sources=src),
         pkg("interior-appearance", "Mopar Interior Appearance Package", ["sxt"], [], price=p.get("iap"), conf=conf, sources=src, notes="Cosmetic interior trim pieces from Mopar."),
@@ -211,7 +222,7 @@ p2020 = packages_2019_like({
     "plus": {"sxt": 3195}, "plus_sxt_features": PLUS_SXT_2020, "tech": {"sxt": 1295}, "dcg": {"sxt": 1095}, "cold": {"sxt": 495}, "blacktop": {"sxt": 1295},
     "alpine": {"sxt": 995}, "nav": 1095, "sunroof": {"sxt": 1295}, "sxm": 195, "iap": 475, "spare": {"sxt": 495}, "heater": 95,
 }, "likely", [S["mi2020sxt"]])
-p2020.append(pkg("performance-handling-group", "Performance Handling Group", ["gt"], ["brembo-brakes", "bilstein-shocks", "limited-slip", "wheels-20x9", "flat-bottom-steering-wheel"], conf="likely", sources=[S["mi2020sxt"]], notes="RWD GT only. Price not found."))
+p2020.append(pkg("performance-handling-group", "Performance Handling Group", ["gt"], ["brembo-brakes", "bilstein-shocks", "limited-slip", "wheels-20x9", "flat-bottom-steering-wheel"], conf="likely", sources=[S["mi2020sxt"]], notes="RWD GT only. Price not found.", excludes=["awd"], rules_conf="likely"))
 p2020.append(pkg("awd", "All-wheel drive", ["sxt", "gt"], ["awd", "wheels-19"], conf="likely", notes="AWD becomes available on the SXT around this time (some sources say 2019). Price not verified for 2020."))
 years.append({
     "year": 2020,
@@ -229,7 +240,7 @@ def late_packages(conf, src, awd_price=None, year=None):
     ps = packages_2019_like({"plus_sxt_features": PLUS_SXT_2020}, conf, src)
     ps = [p for p in ps if p["id"] not in ("interior-appearance",)]
     ps.append(pkg("interior-appearance", "Interior Appearance Group by Mopar", ["sxt", "gt"], [], conf="uncertain", sources=src))
-    ps.append(pkg("performance-handling-group", "Performance Handling Group", ["gt"], ["brembo-brakes", "bilstein-shocks", "limited-slip", "wheels-20x9", "flat-bottom-steering-wheel"], conf=conf, sources=src, notes="RWD GT only. Sharpens the GT's already-sporty suspension with Bilstein shocks, adds big Brembo brakes, a limited-slip differential and wider wheels."))
+    ps.append(pkg("performance-handling-group", "Performance Handling Group", ["gt"], ["brembo-brakes", "bilstein-shocks", "limited-slip", "wheels-20x9", "flat-bottom-steering-wheel"], conf=conf, sources=src, notes="RWD GT only. Sharpens the GT's already-sporty suspension with Bilstein shocks, adds big Brembo brakes, a limited-slip differential and wider wheels.", excludes=["awd"], rules_conf=conf))
     ps.append(pkg("awd", "All-wheel drive", ["sxt", "gt"], ["awd", "wheels-19"], price=awd_price, conf="verified" if awd_price else conf, sources=src))
     return ps
 
