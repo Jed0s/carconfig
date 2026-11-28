@@ -75,8 +75,21 @@ export interface Package {
   features: Id[];
   /** Package ids that must also be ordered. */
   requires?: Id[];
-  /** Package ids this package already contains. */
+  /**
+   * Package ids this package already contains. Picking this package makes
+   * them redundant, so they cannot be picked separately at the same time.
+   */
   includes?: Id[];
+  /** Package ids that cannot be ordered together with this one. */
+  excludes?: Id[];
+  /**
+   * How sure we are about requires / includes / excludes. Absent means we
+   * have no information on how this package combines with others, which is
+   * not the same as "combines with anything".
+   */
+  rulesConfidence?: Confidence;
+  /** Lower option price when ordered together with another package, keyed by that package id. */
+  priceWith?: Partial<Record<Id, number>>;
   confidence?: Confidence;
   notes?: string;
   sources?: Source[];

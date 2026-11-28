@@ -20,6 +20,20 @@ Every trim and package has a `confidence` flag:
 
 Prices are US MSRP in USD excluding destination unless the notes say otherwise. A missing `priceUsd` means the price was not found.
 
+## Package combinations
+
+A build can hold several packages. How they combine is described per package:
+
+| Field | Meaning |
+|---|---|
+| `requires` | These packages must also be ordered |
+| `includes` | This package already contains these, so they can't be picked separately |
+| `excludes` | Can't be ordered together with these (checked in both directions) |
+| `priceWith` | Lower price when ordered with another package, e.g. navigation with Plus |
+| `rulesConfidence` | How sure we are about the rules above. **Absent means unknown**, not "combines with anything" |
+
+Rules recorded so far: Cold Weather Group vs Plus (2019-2023, verified for 2019), Performance Handling Group is RWD only so it excludes AWD (2020-2023, likely), Technology Group requires SXT Plus (2015-2016, uncertain), and the navigation discount with Plus (2019-2020). Every other package shows "compatibility not confirmed" until an order guide is checked.
+
 ## Known gaps
 
 - No primary option lists yet for 2015-2018, 2021-2023, or GT package prices after 2019.

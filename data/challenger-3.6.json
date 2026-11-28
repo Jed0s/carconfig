@@ -412,6 +412,10 @@
             "auto-high-beams",
             "rain-sensing-wipers"
           ],
+          "requires": [
+            "sxt-plus"
+          ],
+          "rulesConfidence": "uncertain",
           "confidence": "uncertain",
           "notes": "Believed to require the SXT Plus."
         },
@@ -548,6 +552,10 @@
             "auto-high-beams",
             "rain-sensing-wipers"
           ],
+          "requires": [
+            "sxt-plus"
+          ],
+          "rulesConfidence": "uncertain",
           "confidence": "uncertain",
           "notes": "Believed to require the SXT Plus."
         },
@@ -1043,6 +1051,10 @@
             "parksense-rear",
             "garage-door-opener"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "verified",
           "confidence": "verified",
           "notes": "Replaced the SXT Plus trim. SXT gets Nappa leather sport seats; GT gets Nappa/Alcantara performance seats with ventilation. The SXT version also brings 20-inch wheels and performance brakes in some years.",
           "sources": [
@@ -1124,6 +1136,10 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus"
+          ],
+          "rulesConfidence": "verified",
           "confidence": "verified",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -1217,6 +1233,9 @@
             "gt"
           ],
           "priceUsd": 1095,
+          "priceWith": {
+            "plus": 795
+          },
           "features": [
             "navigation",
             "uconnect-84"
@@ -1440,6 +1459,10 @@
             "parksense-rear",
             "garage-door-opener"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim. SXT gets Nappa leather sport seats; GT gets Nappa/Alcantara performance seats with ventilation. The SXT version also brings 20-inch wheels and performance brakes in some years.",
           "sources": [
@@ -1512,6 +1535,10 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -1592,6 +1619,9 @@
             "gt"
           ],
           "priceUsd": 1095,
+          "priceWith": {
+            "plus": 795
+          },
           "features": [
             "navigation",
             "uconnect-84"
@@ -1715,6 +1745,10 @@
             "performance-steering-wheel",
             "limited-slip"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only. Price not found.",
           "sources": [
@@ -1826,6 +1860,10 @@
             "parksense-rear",
             "garage-door-opener"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim. SXT gets Nappa leather sport seats; GT gets Nappa/Alcantara performance seats with ventilation. The SXT version also brings 20-inch wheels and performance brakes in some years.",
           "sources": [
@@ -1886,6 +1924,10 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -2062,6 +2104,10 @@
             "limited-slip",
             "wheels-20"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only.",
           "sources": [
@@ -2177,6 +2223,10 @@
             "parksense-rear",
             "garage-door-opener"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Replaced the SXT Plus trim. SXT gets Nappa leather sport seats; GT gets Nappa/Alcantara performance seats with ventilation. The SXT version also brings 20-inch wheels and performance brakes in some years.",
           "sources": [
@@ -2240,6 +2290,10 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -2426,6 +2480,10 @@
             "limited-slip",
             "wheels-20"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only.",
           "sources": [
@@ -2553,6 +2611,10 @@
             "garage-door-opener",
             "seat-memory"
           ],
+          "includes": [
+            "cold-weather-group"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "SXT: Nappa sport seats, heated seats and wheel, seat memory, Uconnect 4C with 8.4-inch screen and SiriusXM, premium audio, 20-inch wheels, rear park sensors, performance brakes.",
           "sources": [
@@ -2628,6 +2690,10 @@
             "heated-seats",
             "heated-steering-wheel"
           ],
+          "excludes": [
+            "plus"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "Not available together with the Plus Package, which already includes these. Adds a 180-amp alternator.",
           "sources": [
@@ -2854,6 +2920,10 @@
             "limited-slip",
             "wheels-20"
           ],
+          "excludes": [
+            "awd"
+          ],
+          "rulesConfidence": "likely",
           "confidence": "likely",
           "notes": "RWD GT only.",
           "sources": [

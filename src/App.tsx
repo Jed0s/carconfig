@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import { dataset } from "./data/load";
 import { formatUsd } from "./data/format";
 import { diffConfigs, packageChange, previousConfig, type Config } from "./data/diff";
-import type { Package } from "./data/schema";
+import type { Id, Package } from "./data/schema";
+import { evaluateSelection, keepAvailable, pick, unpick } from "./data/selection";
+import { BuildSummary } from "./components/BuildSummary";
 import { FeatureItem } from "./components/FeatureItem";
 import { PackageCard } from "./components/PackageCard";
 import { ConfidenceBadge } from "./components/ConfidenceBadge";
@@ -23,6 +25,9 @@ export default function App() {
   const [showUnavailable, setShowUnavailable] = useState(false);
   const [showChanges, setShowChanges] = useState(true);
   const [compare, setCompare] = useState<{ from: Config; to: Config } | null>(null);
+  // Every package the user has picked, across years and trims. Only the ones
+  // offered on the current year + trim count; the rest come back if you switch back.
+  const [picked, setPicked] = useState<ReadonlySet<Id>>(new Set());
 
   const trim = modelYear?.trims.find((t) => t.id === trimId) ?? modelYear?.trims[0];
 
@@ -42,6 +47,12 @@ export default function App() {
     setCompare({ from: previous ?? current, to: current });
     setMode("compare");
   };
+
+  const active = keepAvailable(modelYear, trim, picked);
+  const build = evaluateSelection({ year: modelYear, trim, picked: active });
+  const droppedCount = picked.size - active.size;
+  const toggle = (id: Id) => setPicked(active.has(id) ? unpick(picked, id) : pick(picked, id));
+  const replace = (remove: Id[], id: Id) => setPicked(pick(new Set([...picked].filter((x) => !remove.includes(x))), id));
 
   const packages = modelYear.packages.filter((p) => showUnavailable || p.availableOn.includes(trim.id));
   const hiddenCount = modelYear.packages.length - packages.length;
@@ -163,6 +174,7 @@ export default function App() {
             </ul>
           </section>
 
+          <div className="build-layout">
           <section>
             <div className="section-head">
               <h2>Packages and options</h2>
@@ -187,6 +199,11 @@ export default function App() {
                   features={data.features}
                   packageNames={packageNames}
                   change={highlight && p.availableOn.includes(trim.id) ? packageChange(p, highlight) : undefined}
+                  state={build.states.get(p.id) ?? { kind: "unavailable" }}
+                  effectivePrice={build.prices.get(p.id)}
+                  onToggle={() => toggle(p.id)}
+                  onPick={(id) => setPicked(pick(picked, id))}
+                  onReplace={(remove) => replace(remove, p.id)}
                 />
               ))}
             </div>
@@ -197,6 +214,33 @@ export default function App() {
               </p>
             )}
           </section>
+          <BuildSummary
+            summary={build}
+            trim={trim}
+            year={modelYear.year}
+            features={data.features}
+            droppedCount={droppedCount}
+            onRemove={(id) => setPicked(unpick(picked, id))}
+            onClear={() => setPicked(new Set([...picked].filter((id) => !active.has(id))))}
+          />
+          </div>
+
+          {build.picked.length > 0 && (
+            <a className="build-bar" href="#build">
+              <span>
+                {count(build.picked.length, "package", "packages")}
+                {build.issues.length > 0 && <span className="build-bar-warn"> · {count(build.issues.length, "issue", "issues")}</span>}
+              </span>
+              <strong>
+                {build.totalUsd !== undefined
+                  ? `${build.unknownPrices.length ? "from " : ""}${formatUsd(build.totalUsd)}`
+                  : build.optionsUsd === 0 && build.unknownPrices.length
+                    ? "Price unknown"
+                    : `+${formatUsd(build.optionsUsd)}`}
+              </strong>
+              <span>View build ↓</span>
+            </a>
+          )}
 
           {modelYear.sources?.length ? (
             <footer className="sources">
